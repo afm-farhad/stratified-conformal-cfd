@@ -43,24 +43,12 @@ The notebooks were run with PyTorch 2.14.1 and NumPy 2.4.6. They also need SciPy
 
 To train the models again, set `RETRAIN = True` in both training cells, and first move the `.pt` files out of Google Drive and `/content`.
 
-## Expected results
 
-Velocity bands in the BC-driven regime, with stratified calibration and vorticity scaling (90% target, mean over 200 splits):
 
-| Flow | Model | Coverage | Width |
-|---|---|---|---|
-| Cavity | FNO | 93.4% | 2.130 |
-| Cavity | U-Net | 93.4% | 1.788 |
-| Cylinder | FNO | 91.7% | 4.785 |
-| Cylinder | U-Net | 91.3% | 3.922 |
+U-Net coverage and widths may differ slightly (by less than 1%) from the paper, which reports an earlier run.
 
-The U-Net values in the paper come from an earlier run. The notebooks here differ from them by at most 0.1 percentage points in coverage and by less than 1% in thresholds and widths. The FNO values are the same.
 
-## Notes on the data
 
-- Varying-Re cases outside 50–5000 (cavity) and 15–99,999 (cylinder) are left out, as in the CFDONEval loaders.
-- For the cylinder, the mean pressure of each input frame is subtracted from that frame and its targets.
-- For the cavity, the lid velocity is given to the models in physical units.
 
 ## Credits
 
